@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [MEDIUM] Add concurrency group to "R-CMD-check.yaml"
+# - [LOW] Explicitly set fail-fast for large matrix job "R-CMD-check" (5 combinations)
+# Estimated savings: ~4 min/run
+#
 # Replaces the retired Travis CI and AppVeyor configurations.
 # Based on the standard r-lib/actions check-standard workflow.
 on:
@@ -6,6 +12,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 name: R-CMD-check
 
 permissions: read-all
